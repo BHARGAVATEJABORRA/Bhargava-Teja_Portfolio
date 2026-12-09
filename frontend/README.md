@@ -33,7 +33,10 @@ NEXT_PUBLIC_OPENWEATHER_API_KEY=
 
 Notes:
 
-- `NEXT_PUBLIC_SITE_URL` falls back to `http://127.0.0.1:3000` if it is missing.
+- For local development, set `NEXT_PUBLIC_SITE_URL` as shown above. It defaults to
+  `http://localhost:3000` for site metadata.
+- On Vercel production deployments, canonical links, the sitemap, and social metadata
+  use `https://www.bhargava-teja.com` even if `NEXT_PUBLIC_SITE_URL` references an older alias.
 - `NEXT_PUBLIC_GA_ID` is optional. Leave it blank to skip loading Google Analytics.
 - The Spotify widget stays in a safe placeholder state until Spotify credentials and a refresh token are set.
 - Spotify Web API development-mode apps require the app owner to have Spotify Premium. If Spotify returns a Premium-required `403`, the widget will show that status instead of exposing credentials or failing silently.
