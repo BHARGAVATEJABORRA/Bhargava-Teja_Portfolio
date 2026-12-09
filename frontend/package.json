@@ -31,7 +31,7 @@
     "cobe": "^0.6.5",
     "framer-motion": "^12.36.0",
     "gsap": "^3.15.0",
-    "next": "16.2.12",
+    "next": "16.5.1",
     "ogl": "^1.0.11",
     "react": "19.2.3",
     "react-dom": "19.2.3",
@@ -46,7 +46,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.12",
+    "eslint-config-next": "16.5.1",
     "playwright": "^1.61.0",
     "prisma": "^6.19.3",
     "tailwindcss": "^4",
@@ -56,7 +56,14 @@
   "overrides": {
     "next": {
       "postcss": "8.5.25",
-      "sharp": "0.35.3"
+      "sharp": "0.35.5"
+    },
+    "@prisma/config": {
+      "deepmerge-ts": "8.0.2",
+      "effect": "3.22.6"
+    },
+    "@vercel/cli-config": {
+      "zod": "4.6.7"
     }
   }
 }
