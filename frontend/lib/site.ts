@@ -1,6 +1,7 @@
 import { portfolioContent } from "@/content/portfolio-content";
 
 const DEFAULT_SITE_URL = "http://localhost:3000";
+const PRODUCTION_SITE_URL = "https://www.bhargava-teja.com";
 
 function normalizeUrlCandidate(candidate: string): string {
   const trimmed = candidate.trim();
@@ -24,6 +25,11 @@ function normalizeUrlCandidate(candidate: string): string {
 }
 
 function resolveSiteUrl(): string {
+  // Do not let a stale deployment alias become the public canonical URL.
+  if (process.env.VERCEL_ENV === "production") {
+    return PRODUCTION_SITE_URL;
+  }
+
   const candidates = [
     process.env.NEXT_PUBLIC_SITE_URL?.trim() || DEFAULT_SITE_URL,
     process.env.VERCEL_PROJECT_PRODUCTION_URL,
